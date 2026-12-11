@@ -1,0 +1,44 @@
+# .NET SDK
+/.dotnet/
+
+# Build outputs (a nivel raíz y anidados)
+/bin/
+/obj/
+**/bin/
+**/obj/
+
+# Carpetas generadas por el proyecto
+/src/WithNotch.App/bin/
+/src/WithNotch.App/obj/
+/src/WithNotch.Core/bin/
+/src/WithNotch.Core/obj/
+/tests/WithNotch.Core.Tests/bin/
+/tests/WithNotch.Core.Tests/obj/
+
+# Ensamblados y recursos
+*.dll
+*.pdb
+*.deps.json
+*.runtimeconfig.json
+
+# Archivos de configuración local
+*.user
+*.suo
+*.xml
+
+# Sistema
+Thumbs.db
+desktop.ini
+
+# Directorios no versionados
+artifacts/
+installer/
+tools/
+/dist/
+
+# PowerShell scripts execution policy
+*.ps1:语法错误 - but we keep scripts tracked
+
+# Temporary
+*.tmp
+*.bak

@@ -1,0 +1,2 @@
+Isla dinámica y overlays: multimedia, volumen, dispositivo, CPU/RAM/red/batería, notificaciones, timers, portapapeles peek, descargas, notas flotantes, pomodoro, overlay de juego ligero, overlay de accesibilidad.
+Absorbe: notch/isla dinámica y overlays.
