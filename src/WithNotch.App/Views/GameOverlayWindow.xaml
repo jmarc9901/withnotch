@@ -1,0 +1,59 @@
+<Window x:Class="WithNotch.Views.GameOverlayWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:WithNotch.Controls"
+        Title="WithNotch Overlay"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        Topmost="True"
+        ResizeMode="NoResize"
+        WindowStartupLocation="Manual"
+        IsHitTestVisible="False"
+        Focusable="False">
+    <Grid>
+        <controls:CrosshairControl HorizontalAlignment="Center" VerticalAlignment="Center"
+                                   Width="160" Height="160"
+                                   StrokeBrush="{Binding Overlays.CrosshairBrush}"
+                                   ArmLength="{Binding Overlays.CrosshairSize}"
+                                   Gap="{Binding Overlays.CrosshairGap}"
+                                   Thickness="{Binding Overlays.CrosshairThickness}"
+                                   Visibility="{Binding Overlays.CrosshairEnabled, Converter={StaticResource BoolToVis}}" />
+
+        <Border HorizontalAlignment="Left" VerticalAlignment="Top" Margin="22"
+                Background="#C40B0D13" BorderBrush="{DynamicResource StrokeStrongBrush}" BorderThickness="1"
+                CornerRadius="14" Padding="14,10"
+                Visibility="{Binding Overlays.HudEnabled, Converter={StaticResource BoolToVis}}">
+            <StackPanel Orientation="Horizontal">
+                <StackPanel>
+                    <TextBlock x:Name="HudClock" Text="--:--" Style="{StaticResource MonoText}" FontSize="22" />
+                    <TextBlock Text="HORA" Style="{StaticResource CaptionText}" FontSize="7.5" />
+                </StackPanel>
+                <Border Width="1" Background="{DynamicResource StrokeBrush}" Margin="14,2" />
+                <StackPanel>
+                    <TextBlock Text="{Binding Tools.Pomodoro.RemainingText}" Style="{StaticResource MonoText}"
+                               FontSize="22" Foreground="{DynamicResource WarningBrush}" />
+                    <TextBlock Text="{Binding Tools.Pomodoro.PhaseText}" Style="{StaticResource CaptionText}" FontSize="7.5" />
+                </StackPanel>
+                <Border Width="1" Background="{DynamicResource StrokeBrush}" Margin="14,2" />
+                <StackPanel>
+                    <TextBlock Text="{Binding System.CpuPercentText}" Style="{StaticResource MonoText}" FontSize="22"
+                               Foreground="{DynamicResource AccentTextBrush}" />
+                    <TextBlock Text="CPU" Style="{StaticResource CaptionText}" FontSize="7.5" />
+                </StackPanel>
+                <Border Width="1" Background="{DynamicResource StrokeBrush}" Margin="14,2" />
+                <StackPanel VerticalAlignment="Bottom">
+                    <StackPanel Orientation="Horizontal">
+                        <Border Width="6" Height="6" CornerRadius="3" Background="{DynamicResource AccentGradientBrush}"
+                                VerticalAlignment="Center" Margin="0,0,6,0" />
+                        <TextBlock Text="NOTCH" Style="{StaticResource CaptionText}" FontSize="8.5" FontWeight="Bold"
+                                   Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" />
+                    </StackPanel>
+                    <TextBlock Text="Ctrl+Alt+G" Style="{StaticResource CaptionText}" FontSize="7.5" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

@@ -1,0 +1,258 @@
+<UserControl x:Class="WithNotch.Views.ToolsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="Transparent">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="2,4,10,14">
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="300" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Pomodoro -->
+                <Border Grid.Column="0" Style="{StaticResource CardBorder}" Padding="18" Margin="0,0,12,0">
+                    <StackPanel>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="Pomodoro" Style="{StaticResource H2Text}" FontSize="15" />
+                                <TextBlock Text="{Binding Pomodoro.PhaseText}" Style="{StaticResource CaptionText}" />
+                            </StackPanel>
+                            <Border Grid.Column="1" Style="{StaticResource PillBorder}" Padding="8,3" VerticalAlignment="Top">
+                                <TextBlock Text="{Binding Pomodoro.StatusText}" FontSize="9" FontWeight="SemiBold"
+                                           Foreground="{DynamicResource AccentTextBrush}" />
+                            </Border>
+                        </Grid>
+
+                        <TextBlock Text="{Binding Pomodoro.RemainingText}" Style="{StaticResource StatValueText}"
+                                   FontSize="52" HorizontalAlignment="Center" Margin="0,12,0,0" />
+                        <TextBlock Text="{Binding Pomodoro.PhaseHint}" Style="{StaticResource CaptionText}"
+                                   TextAlignment="Center" TextWrapping="Wrap" Margin="0,2,0,10" />
+
+                        <ProgressBar Style="{StaticResource SlimProgressStyle}" Maximum="1"
+                                     Value="{Binding Pomodoro.Progress, Mode=OneWay}" />
+                        <TextBlock Text="{Binding Pomodoro.CycleText}" Style="{StaticResource CaptionText}"
+                                   HorizontalAlignment="Center" Margin="0,8,0,12" />
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Button Grid.Column="0" Style="{StaticResource PrimaryButtonStyle}" Height="40"
+                                    Content="{Binding Pomodoro.StartPauseGlyph}" FontFamily="{StaticResource IconFont}" FontSize="17"
+                                    Command="{Binding Pomodoro.ToggleCommand}" ToolTip="Iniciar o pausar" />
+                            <Button Grid.Column="1" Style="{StaticResource RoundGhostButtonStyle}" Width="40" Height="40" Margin="8,0,0,0"
+                                    Content="&#xE893;" Command="{Binding Pomodoro.SkipCommand}" ToolTip="Saltar fase" />
+                            <Button Grid.Column="2" Style="{StaticResource RoundGhostButtonStyle}" Width="40" Height="40" Margin="8,0,0,0"
+                                    Content="&#xE72C;" Command="{Binding Pomodoro.ResetCommand}" ToolTip="Reiniciar" />
+                        </Grid>
+
+                        <Border Style="{StaticResource DividerStyle}" Margin="0,14,0,10" />
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Enfoque" Style="{StaticResource CaptionText}" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="1" Text="{Binding Pomodoro.FocusMinutes, StringFormat={}{0} min}"
+                                       Style="{StaticResource MonoText}" FontSize="10.5" />
+                        </Grid>
+                        <Grid Margin="0,6,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Pausa corta" Style="{StaticResource CaptionText}" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="1" Text="{Binding Pomodoro.BreakMinutes, StringFormat={}{0} min}"
+                                       Style="{StaticResource MonoText}" FontSize="10.5" />
+                        </Grid>
+                        <Grid Margin="0,6,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Pausa larga" Style="{StaticResource CaptionText}" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="1" Text="{Binding Pomodoro.LongBreakMinutes, StringFormat={}{0} min}"
+                                       Style="{StaticResource MonoText}" FontSize="10.5" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Temporizadores -->
+                <Border Grid.Column="1" Style="{StaticResource CardBorder}" Padding="18">
+                    <StackPanel>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="Temporizadores" Style="{StaticResource H2Text}" FontSize="15" />
+                                <TextBlock Text="{Binding Timers.CountText}" Style="{StaticResource CaptionText}" />
+                            </StackPanel>
+                            <TextBlock Grid.Column="1" Text="&#xE823;" Style="{StaticResource IconText}" FontSize="18"
+                                       Foreground="{DynamicResource WarningBrush}" VerticalAlignment="Top" />
+                        </Grid>
+
+                        <WrapPanel Margin="0,12,0,4">
+                            <Button Style="{StaticResource ChipButtonStyle}" Content="1 min" Margin="0,0,6,6"
+                                    Command="{Binding Timers.QuickTimerCommand}" CommandParameter="1" />
+                            <Button Style="{StaticResource ChipButtonStyle}" Content="3 min" Margin="0,0,6,6"
+                                    Command="{Binding Timers.QuickTimerCommand}" CommandParameter="3" />
+                            <Button Style="{StaticResource ChipButtonStyle}" Content="5 min" Margin="0,0,6,6"
+                                    Command="{Binding Timers.QuickTimerCommand}" CommandParameter="5" />
+                            <Button Style="{StaticResource ChipButtonStyle}" Content="10 min" Margin="0,0,6,6"
+                                    Command="{Binding Timers.QuickTimerCommand}" CommandParameter="10" />
+                            <Button Style="{StaticResource ChipButtonStyle}" Content="15 min" Margin="0,0,6,6"
+                                    Command="{Binding Timers.QuickTimerCommand}" CommandParameter="15" />
+                            <Button Style="{StaticResource ChipButtonStyle}" Content="25 min" Margin="0,0,6,6"
+                                    Command="{Binding Timers.QuickTimerCommand}" CommandParameter="25" />
+                            <Button Style="{StaticResource ChipButtonStyle}" Content="45 min" Margin="0,0,6,6"
+                                    Command="{Binding Timers.QuickTimerCommand}" CommandParameter="45" />
+                        </WrapPanel>
+
+                        <Grid Margin="0,4,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="66" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox Grid.Column="0" Style="{StaticResource InputTextBoxStyle}"
+                                     Text="{Binding Timers.NewLabel, UpdateSourceTrigger=PropertyChanged}"
+                                     ToolTip="Etiqueta opcional" />
+                            <TextBox Grid.Column="1" Style="{StaticResource InputTextBoxStyle}" Margin="6,0"
+                                     Text="{Binding Timers.NewMinutes, UpdateSourceTrigger=PropertyChanged, Delay=350}"
+                                     ToolTip="Minutos" TextAlignment="Center" />
+                            <Button Grid.Column="2" Style="{StaticResource PrimaryButtonStyle}" Content="Añadir"
+                                    Command="{Binding Timers.AddTimerCommand}" />
+                        </Grid>
+
+                        <ItemsControl ItemsSource="{Binding Timers.Timers}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource InnerCardBorder}" Margin="0,0,0,7" Padding="12,9">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding Timer.Label}" Style="{StaticResource BodyText}"
+                                                           Foreground="{DynamicResource TextPrimaryBrush}" FontSize="11.5" />
+                                                <TextBlock Text="{Binding Timer.StatusText}" Style="{StaticResource CaptionText}" FontSize="9.5" />
+                                            </StackPanel>
+                                            <TextBlock Grid.Column="1" Text="{Binding Timer.RemainingText}" Style="{StaticResource MonoText}"
+                                                       FontSize="17" Foreground="{DynamicResource WarningBrush}" VerticalAlignment="Center"
+                                                       Margin="10,0,10,0" />
+                                            <Button Grid.Column="2" Style="{StaticResource IconButtonStyle}" Width="28" Height="28"
+                                                    Content="&#xE768;" FontSize="11" Command="{Binding ToggleCommand}" ToolTip="Iniciar o pausar" />
+                                            <Button Grid.Column="3" Style="{StaticResource IconButtonStyle}" Width="28" Height="28"
+                                                    Content="&#xE74D;" FontSize="11" Command="{Binding RemoveCommand}" ToolTip="Eliminar" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <TextBlock Text="No hay temporizadores activos. Usa un acceso rápido para empezar."
+                                   Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                                   Visibility="{Binding Timers.HasTimers, Converter={StaticResource InverseBoolToVis}}" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Descargas -->
+            <Border Style="{StaticResource CardBorder}" Padding="18" Margin="0,12,0,0">
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="Descargas" Style="{StaticResource H2Text}" FontSize="15" />
+                            <TextBlock Text="{Binding Downloads.ActiveCountText}" Style="{StaticResource CaptionText}" />
+                        </StackPanel>
+                        <Button Grid.Column="1" Style="{StaticResource ChipButtonStyle}" Content="&#xE8B7;  Abrir carpeta"
+                                Command="{Binding Downloads.OpenFolderCommand}" VerticalAlignment="Top" />
+                    </Grid>
+
+                    <ItemsControl ItemsSource="{Binding Downloads.Active}" Margin="0,10,0,0">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource InnerCardBorder}" Margin="0,0,0,6" Padding="12,8">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="&#xE896;" Style="{StaticResource IconText}" FontSize="14"
+                                                   Foreground="{DynamicResource AccentTextBrush}" Margin="0,0,10,0" />
+                                        <StackPanel Grid.Column="1">
+                                            <TextBlock Text="{Binding DisplayName}" Style="{StaticResource BodyText}"
+                                                       Foreground="{DynamicResource TextPrimaryBrush}" FontSize="11.5" />
+                                            <TextBlock Text="{Binding FileName}" Style="{StaticResource CaptionText}" FontSize="9.5" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right">
+                                            <TextBlock Text="{Binding SizeText}" Style="{StaticResource MonoText}" FontSize="11"
+                                                       HorizontalAlignment="Right" />
+                                            <TextBlock Text="{Binding SpeedText}" Style="{StaticResource CaptionText}" FontSize="9.5"
+                                                       HorizontalAlignment="Right" Foreground="{DynamicResource SuccessBrush}" />
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <TextBlock Text="Las descargas nuevas aparecerán aquí automáticamente."
+                               Style="{StaticResource CaptionText}"
+                               Visibility="{Binding Downloads.HasActive, Converter={StaticResource InverseBoolToVis}}" />
+
+                    <Border Style="{StaticResource DividerStyle}" Margin="0,12,0,10" Visibility="{Binding Downloads.HasRecent, Converter={StaticResource BoolToVis}}" />
+                    <TextBlock Text="Recientes" Style="{StaticResource LabelText}" Margin="0,0,0,7"
+                               Visibility="{Binding Downloads.HasRecent, Converter={StaticResource BoolToVis}}" />
+                    <ItemsControl ItemsSource="{Binding Downloads.Recent}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding DisplayName}" Style="{StaticResource BodyText}"
+                                                   Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" />
+                                        <TextBlock Text="{Binding StateText}" Style="{StaticResource CaptionText}" FontSize="9" />
+                                    </StackPanel>
+                                    <TextBlock Grid.Column="1" Text="{Binding SizeText}" Style="{StaticResource MonoText}" FontSize="9.5"
+                                               VerticalAlignment="Center" Margin="8,0" Foreground="{DynamicResource TextMutedBrush}" />
+                                    <Button Grid.Column="2" Style="{StaticResource IconButtonStyle}" Width="26" Height="26" Content="&#xE8A7;"
+                                            FontSize="11" ToolTip="Abrir"
+                                            Command="{Binding DataContext.OpenFileCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                            CommandParameter="{Binding}" />
+                                    <Button Grid.Column="3" Style="{StaticResource IconButtonStyle}" Width="26" Height="26" Content="&#xE8C8;"
+                                            FontSize="11" ToolTip="Copiar ruta"
+                                            Command="{Binding DataContext.CopyPathCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                            CommandParameter="{Binding}" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

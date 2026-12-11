@@ -1,0 +1,245 @@
+<UserControl x:Class="WithNotch.Views.HomeView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:WithNotch.Controls"
+             Background="Transparent">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="2,4,10,14">
+
+            <!-- Reproductor -->
+            <Border Style="{StaticResource CardBorder}" Padding="18">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <Grid Grid.Column="0" Width="86" Height="86">
+                        <Ellipse Fill="#14FFFFFF" />
+                        <Ellipse>
+                            <Ellipse.Fill>
+                                <ImageBrush ImageSource="{Binding Media.Art}" Stretch="UniformToFill" />
+                            </Ellipse.Fill>
+                        </Ellipse>
+                        <TextBlock Text="&#xE8D6;" Style="{StaticResource IconLargeText}" FontSize="24"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource TextMutedBrush}"
+                                   Visibility="{Binding Media.HasArt, Converter={StaticResource InverseBoolToVis}}" />
+                    </Grid>
+
+                    <StackPanel Grid.Column="1" Margin="16,0,16,0" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Media.Title}" Style="{StaticResource H2Text}" FontSize="19" />
+                        <TextBlock Text="{Binding Media.Artist}" Style="{StaticResource BodyText}" FontSize="12" Margin="0,1,0,0" />
+                        <StackPanel Orientation="Horizontal" Margin="0,6,0,0"
+                                    Visibility="{Binding Media.HasMedia, Converter={StaticResource BoolToVis}}">
+                            <Border Style="{StaticResource PillBorder}" Padding="8,2" Margin="0,0,6,0">
+                                <TextBlock Text="{Binding Media.Source}" FontSize="9.5" FontWeight="SemiBold"
+                                           Foreground="{DynamicResource AccentTextBrush}" />
+                            </Border>
+                            <Border Style="{StaticResource PillBorder}" Padding="8,2" Margin="0,0,8,0"
+                                    Visibility="{Binding Media.HasAlbum, Converter={StaticResource BoolToVis}}">
+                                <TextBlock Text="{Binding Media.AlbumText}" FontSize="9.5"
+                                           Foreground="{DynamicResource TextSecondaryBrush}" MaxWidth="180" />
+                            </Border>
+                            <controls:EqualizerControl Width="18" Height="14" VerticalAlignment="Center"
+                                                       BarBrush="{DynamicResource AccentGradientBrush}"
+                                                       IsActive="{Binding Media.IsPlaying}" />
+                        </StackPanel>
+
+                        <Grid Margin="0,10,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <ProgressBar Grid.Column="0" Style="{StaticResource SlimProgressStyle}" Maximum="100"
+                                         Value="{Binding Media.ProgressPercent, Mode=OneWay}" VerticalAlignment="Center" />
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="10,0,0,0">
+                                <TextBlock Text="{Binding Media.PositionText}" Style="{StaticResource MonoText}" FontSize="10" />
+                                <TextBlock Text=" / " Style="{StaticResource CaptionText}" />
+                                <TextBlock Text="{Binding Media.DurationText}" Style="{StaticResource CaptionText}" FontFamily="{StaticResource NumericFont}" FontSize="10" />
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button Style="{StaticResource RoundGhostButtonStyle}" Content="&#xE892;" Width="34" Height="34"
+                                Command="{Binding Media.PreviousCommand}" ToolTip="Anterior" />
+                        <Button Style="{StaticResource RoundPlayButtonStyle}" Content="{Binding Media.PlayGlyph}"
+                                Command="{Binding Media.PlayPauseCommand}" Margin="8,0" ToolTip="Reproducir o pausar" />
+                        <Button Style="{StaticResource RoundGhostButtonStyle}" Content="&#xE893;" Width="34" Height="34"
+                                Command="{Binding Media.NextCommand}" ToolTip="Siguiente" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Métricas rápidas -->
+            <UniformGrid Columns="4" Margin="0,12,0,0">
+                <Border Style="{StaticResource CardBorder}" Padding="14" Margin="0,0,10,0">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE9D9;" Style="{StaticResource IconText}" FontSize="13" Foreground="{DynamicResource AccentTextBrush}" />
+                            <TextBlock Text="CPU" Style="{StaticResource LabelText}" Margin="7,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                        <TextBlock Text="{Binding System.CpuPercentText}" Style="{StaticResource StatValueText}" FontSize="22" Margin="0,4,0,0" />
+                        <TextBlock Text="Procesador" Style="{StaticResource CaptionText}" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CardBorder}" Padding="14" Margin="0,0,10,0">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE950;" Style="{StaticResource IconText}" FontSize="13" Foreground="{DynamicResource InfoBrush}" />
+                            <TextBlock Text="RAM" Style="{StaticResource LabelText}" Margin="7,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                        <TextBlock Text="{Binding System.MemoryPercentText}" Style="{StaticResource StatValueText}" FontSize="22" Margin="0,4,0,0" />
+                        <TextBlock Text="{Binding System.MemoryText}" Style="{StaticResource CaptionText}" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CardBorder}" Padding="14" Margin="0,0,10,0">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE774;" Style="{StaticResource IconText}" FontSize="13" Foreground="{DynamicResource SuccessBrush}" />
+                            <TextBlock Text="Red" Style="{StaticResource LabelText}" Margin="7,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                        <TextBlock Text="{Binding System.DownText}" Style="{StaticResource StatValueText}" FontSize="18" Margin="0,6,0,0" />
+                        <TextBlock Text="{Binding System.UpText}" Style="{StaticResource CaptionText}" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CardBorder}" Padding="14">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{Binding System.ChargeGlyph}" Style="{StaticResource IconText}" FontSize="13"
+                                       Foreground="{Binding System.BatteryPercent, Converter={StaticResource BatteryBrush}}" />
+                            <TextBlock Text="Batería" Style="{StaticResource LabelText}" Margin="7,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                        <TextBlock Text="{Binding System.BatteryPercentText}" Style="{StaticResource StatValueText}" FontSize="22" Margin="0,4,0,0"
+                                   Foreground="{Binding System.BatteryPercent, Converter={StaticResource BatteryBrush}}" />
+                        <TextBlock Text="{Binding System.BatteryStateText}" Style="{StaticResource CaptionText}" />
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <!-- Acciones + Pomodoro -->
+            <Grid Margin="0,12,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Style="{StaticResource CardBorder}" Padding="16" Margin="0,0,12,0">
+                    <StackPanel>
+                        <TextBlock Text="Acciones rápidas" Style="{StaticResource H2Text}" FontSize="14" />
+                        <TextBlock Text="Todo a un clic, sin abrir ventanas" Style="{StaticResource CaptionText}" Margin="0,1,0,10" />
+                        <WrapPanel>
+                            <Button Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,8" Command="{Binding Notes.NewNoteCommand}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="&#xE70B;" Style="{StaticResource IconText}" FontSize="13" />
+                                    <TextBlock Text="Nueva nota" FontSize="11.5" Margin="7,0,0,0" />
+                                </StackPanel>
+                            </Button>
+                            <Button Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,8"
+                                    Command="{Binding Tools.Timers.QuickTimerCommand}" CommandParameter="5">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="&#xE823;" Style="{StaticResource IconText}" FontSize="13" />
+                                    <TextBlock Text="5 minutos" FontSize="11.5" Margin="7,0,0,0" />
+                                </StackPanel>
+                            </Button>
+                            <Button Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,8" Command="{Binding Tools.Pomodoro.ToggleCommand}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding Tools.Pomodoro.StartPauseGlyph}" Style="{StaticResource IconText}" FontSize="13" />
+                                    <TextBlock Text="Pomodoro" FontSize="11.5" Margin="7,0,0,0" />
+                                </StackPanel>
+                            </Button>
+                            <Button Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,8" Command="{Binding Overlays.ToggleGameCommand}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="&#xE7FC;" Style="{StaticResource IconText}" FontSize="13" />
+                                    <TextBlock Text="Overlay" FontSize="11.5" Margin="7,0,0,0" />
+                                </StackPanel>
+                            </Button>
+                            <Button Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,8" Command="{Binding Overlays.ToggleSpotlightCommand}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="&#xE81C;" Style="{StaticResource IconText}" FontSize="13" />
+                                    <TextBlock Text="Foco" FontSize="11.5" Margin="7,0,0,0" />
+                                </StackPanel>
+                            </Button>
+                        </WrapPanel>
+
+                        <Border Style="{StaticResource DividerStyle}" Margin="0,4,0,10" />
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="&#xE823;" Style="{StaticResource IconText}" FontSize="13"
+                                       Foreground="{DynamicResource WarningBrush}" Margin="0,0,9,0" />
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="{Binding Tools.Timers.CountText}" Style="{StaticResource BodyText}" FontSize="11.5"
+                                           Foreground="{DynamicResource TextPrimaryBrush}" />
+                                <ItemsControl ItemsSource="{Binding Tools.Timers.Timers}" Margin="0,4,0,0">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid Margin="0,2,0,0">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Grid.Column="0" Text="{Binding Timer.Label}" Style="{StaticResource CaptionText}" FontSize="10.5" />
+                                                <TextBlock Grid.Column="1" Text="{Binding Timer.RemainingText}" Style="{StaticResource MonoText}" FontSize="10.5"
+                                                           Foreground="{DynamicResource WarningBrush}" />
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="1" Width="280" Style="{StaticResource CardBorder}" Padding="16">
+                    <StackPanel>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="Pomodoro" Style="{StaticResource H2Text}" FontSize="14" />
+                                <TextBlock Text="{Binding Tools.Pomodoro.PhaseText}" Style="{StaticResource CaptionText}" />
+                            </StackPanel>
+                            <Border Grid.Column="1" Style="{StaticResource PillBorder}" Padding="8,2" VerticalAlignment="Top">
+                                <TextBlock Text="{Binding Tools.Pomodoro.StatusText}" FontSize="9" FontWeight="SemiBold"
+                                           Foreground="{DynamicResource AccentTextBrush}" />
+                            </Border>
+                        </Grid>
+
+                        <TextBlock Text="{Binding Tools.Pomodoro.RemainingText}" Style="{StaticResource StatValueText}"
+                                   FontSize="38" HorizontalAlignment="Center" Margin="0,10,0,0" />
+                        <TextBlock Text="{Binding Tools.Pomodoro.PhaseHint}" Style="{StaticResource CaptionText}"
+                                   HorizontalAlignment="Center" TextAlignment="Center" Margin="0,0,0,8" />
+
+                        <ProgressBar Style="{StaticResource SlimProgressStyle}" Maximum="1"
+                                     Value="{Binding Tools.Pomodoro.Progress, Mode=OneWay}" />
+
+                        <Grid Margin="0,12,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="{Binding Tools.Pomodoro.CycleText}" Style="{StaticResource CaptionText}"
+                                       VerticalAlignment="Center" />
+                            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                <Button Style="{StaticResource RoundGhostButtonStyle}" Width="34" Height="34"
+                                        Content="{Binding Tools.Pomodoro.StartPauseGlyph}"
+                                        Command="{Binding Tools.Pomodoro.ToggleCommand}" />
+                                <Button Style="{StaticResource RoundGhostButtonStyle}" Width="34" Height="34" Margin="7,0,0,0"
+                                        Content="&#xE893;" Command="{Binding Tools.Pomodoro.SkipCommand}" ToolTip="Saltar fase" />
+                                <Button Style="{StaticResource RoundGhostButtonStyle}" Width="34" Height="34" Margin="7,0,0,0"
+                                        Content="&#xE72C;" Command="{Binding Tools.Pomodoro.ResetCommand}" ToolTip="Reiniciar" />
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

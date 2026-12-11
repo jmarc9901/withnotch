@@ -1,0 +1,172 @@
+<UserControl x:Class="WithNotch.Views.MediaView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:WithNotch.Controls"
+             Background="Transparent">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="2,4,10,14">
+
+            <Border Style="{StaticResource CardBorder}" Padding="20">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Grid Grid.Column="0" Width="230" Height="230" Margin="0,0,24,0">
+                        <Ellipse Fill="#10FFFFFF" />
+                        <Ellipse Margin="6">
+                            <Ellipse.Fill>
+                                <ImageBrush ImageSource="{Binding Art}" Stretch="UniformToFill" />
+                            </Ellipse.Fill>
+                        </Ellipse>
+                        <TextBlock Text="&#xE8D6;" Style="{StaticResource IconLargeText}" FontSize="48"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource TextMutedBrush}"
+                                   Visibility="{Binding HasArt, Converter={StaticResource InverseBoolToVis}}" />
+                        <Border VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,14"
+                                Style="{StaticResource PillBorder}" Background="#CC0B0D13" Padding="10,3">
+                            <StackPanel Orientation="Horizontal">
+                                <controls:EqualizerControl Width="16" Height="11" VerticalAlignment="Center" Margin="0,0,7,0"
+                                                           BarBrush="{DynamicResource AccentGradientBrush}"
+                                                           IsActive="{Binding IsPlaying}" />
+                                <TextBlock Text="{Binding Source}" FontSize="9.5" FontWeight="SemiBold"
+                                           Foreground="{DynamicResource TextPrimaryBrush}" />
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <Grid Grid.Column="1" VerticalAlignment="Center">
+                        <StackPanel Visibility="{Binding IsEmpty, Converter={StaticResource InverseBoolToVis}}">
+                            <StackPanel Orientation="Horizontal">
+                                <Border Style="{StaticResource PillBorder}" Padding="8,2" Margin="0,0,8,0">
+                                    <TextBlock Text="AHORA SUENA" FontSize="8.5" FontWeight="Bold"
+                                               Foreground="{DynamicResource AccentTextBrush}" />
+                                </Border>
+                                <TextBlock Text="{Binding AlbumText}" Style="{StaticResource CaptionText}" VerticalAlignment="Center"
+                                           Visibility="{Binding HasAlbum, Converter={StaticResource BoolToVis}}" />
+                            </StackPanel>
+
+                            <TextBlock Text="{Binding Title}" Style="{StaticResource H1Text}" FontSize="27" Margin="0,10,0,0" />
+                            <TextBlock Text="{Binding Artist}" Style="{StaticResource BodyText}" FontSize="14"
+                                       Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,2,0,0" />
+
+                            <Slider x:Name="SeekSlider" Style="{StaticResource SlimSliderStyle}" Margin="0,22,0,0"
+                                    Minimum="0" Maximum="{Binding DurationSeconds}"
+                                    Value="{Binding PositionSeconds, Mode=OneWay}"
+                                    IsEnabled="{Binding HasMedia}"
+                                    PreviewMouseLeftButtonDown="Seek_PreviewMouseLeftButtonDown"
+                                    PreviewMouseLeftButtonUp="Seek_PreviewMouseLeftButtonUp" />
+                            <Grid Margin="0,4,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="{Binding PositionText}" Style="{StaticResource MonoText}" FontSize="10.5" />
+                                <TextBlock Grid.Column="1" Text="{Binding DurationText}" Style="{StaticResource CaptionText}"
+                                           FontFamily="{StaticResource NumericFont}" FontSize="10.5" />
+                            </Grid>
+
+                            <Grid Margin="0,16,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center">
+                                    <Button Style="{StaticResource RoundGhostButtonStyle}" Content="&#xE892;" Width="42" Height="42"
+                                            Command="{Binding PreviousCommand}" ToolTip="Anterior" />
+                                    <Button Style="{StaticResource RoundPlayButtonStyle}" Content="{Binding PlayGlyph}"
+                                            Command="{Binding PlayPauseCommand}" Margin="14,0" Width="58" Height="58" FontSize="22" />
+                                    <Button Style="{StaticResource RoundGhostButtonStyle}" Content="&#xE893;" Width="42" Height="42"
+                                            Command="{Binding NextCommand}" ToolTip="Siguiente" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                    <Button Style="{StaticResource IconButtonStyle}" Width="28" Height="28"
+                                            Content="{Binding DataContext.Volume.MuteGlyph, RelativeSource={RelativeSource AncestorType=Window}}"
+                                            Command="{Binding DataContext.Volume.MuteCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                            ToolTip="Silenciar" />
+                                    <Slider Width="92" Style="{StaticResource SlimSliderStyle}" Margin="4,0,8,0"
+                                            Maximum="100" Minimum="0" VerticalAlignment="Center"
+                                            Value="{Binding DataContext.Volume.MasterVolume, RelativeSource={RelativeSource AncestorType=Window}, Mode=TwoWay}" />
+                                    <TextBlock Text="{Binding DataContext.Volume.VolumeText, RelativeSource={RelativeSource AncestorType=Window}}"
+                                               Style="{StaticResource MonoText}" FontSize="10" Width="52" TextAlignment="Right" />
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center"
+                                    Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVis}}">
+                            <TextBlock Text="Abre tu reproductor favorito" Style="{StaticResource H2Text}" FontSize="18"
+                                       HorizontalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
+                            <TextBlock Text="WithNotch detectará automáticamente lo que estés escuchando en Windows."
+                                       Style="{StaticResource CaptionText}" HorizontalAlignment="Center" Margin="0,4,0,0" />
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource CardBorder}" Padding="16" Margin="0,12,0,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid Grid.Row="0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="Mezclador por aplicación" Style="{StaticResource H2Text}" FontSize="14" />
+                            <TextBlock Text="{Binding DataContext.Volume.SessionCountText, RelativeSource={RelativeSource AncestorType=Window}}"
+                                       Style="{StaticResource CaptionText}" />
+                        </StackPanel>
+                        <Border Grid.Column="1" Style="{StaticResource PillBorder}" Padding="8,3" VerticalAlignment="Top">
+                            <TextBlock Text="{Binding DataContext.Volume.DeviceName, RelativeSource={RelativeSource AncestorType=Window}}"
+                                       FontSize="9.5" MaxWidth="250" TextTrimming="CharacterEllipsis"
+                                       Foreground="{DynamicResource TextSecondaryBrush}" />
+                        </Border>
+                    </Grid>
+
+                    <ItemsControl Grid.Row="1" Margin="0,12,0,0"
+                                  ItemsSource="{Binding DataContext.Volume.Sessions, RelativeSource={RelativeSource AncestorType=Window}}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource InnerCardBorder}" Margin="0,0,0,7" Padding="11,8">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="150" />
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <Border Grid.Column="0" Width="28" Height="28" CornerRadius="9"
+                                                Background="{DynamicResource AccentSoftBrush}">
+                                            <TextBlock Text="{Binding Initial}" FontSize="11" FontWeight="Bold"
+                                                       Foreground="{DynamicResource AccentTextBrush}"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        </Border>
+                                        <TextBlock Grid.Column="1" Text="{Binding Name}" Style="{StaticResource BodyText}"
+                                                   Foreground="{DynamicResource TextPrimaryBrush}" FontSize="11.5"
+                                                   VerticalAlignment="Center" Margin="10,0,10,0" />
+                                        <Slider Grid.Column="2" Style="{StaticResource SlimSliderStyle}" Maximum="100" Minimum="0"
+                                                Value="{Binding Volume, Mode=TwoWay}" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="3" Text="{Binding VolumeText}" Style="{StaticResource MonoText}"
+                                                   FontSize="10" Width="58" TextAlignment="Right" VerticalAlignment="Center" />
+                                        <Button Grid.Column="4" Style="{StaticResource IconButtonStyle}" Width="26" Height="26"
+                                                Content="{Binding MuteGlyph}" FontSize="12" Margin="6,0,0,0"
+                                                Command="{Binding ToggleMuteCommand}" ToolTip="Silenciar aplicación" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </Grid>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
